@@ -1,9 +1,9 @@
 <template>
     <div class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden transition-all duration-300 ease-in-out flex flex-col"
-         :class="isCollapsed ? 'w-12 h-12' : 'w-80 h-screen'">
+         :class="isCollapsed ? 'w-9 h-9' : 'w-80 h-screen'">
 
         <!-- Header with question mark button -->
-        <div class="flex items-center justify-between p-3 border-b border-gray-200 bg-gray-50 flex-shrink-0">
+        <div class="flex items-center justify-between p-1 border-b border-gray-200 bg-gray-50 flex-shrink-0">
             <h2 v-if="!isCollapsed" class="text-lg font-semibold text-gray-800">Help</h2>
             <button @click="toggleCollapse"
                     class="p-1 rounded hover:bg-gray-200 transition-colors"
@@ -20,9 +20,9 @@
         </div>
 
         <!-- Iteration slider for collapsed state -->
-        <div v-if="isCollapsed" class="p-3">
+        <div v-if="isCollapsed" class="p-2">
             <div class="text-center">
-                <svg class="w-6 h-6 text-gray-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-7 h-7 text-gray-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>

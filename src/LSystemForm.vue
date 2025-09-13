@@ -1,9 +1,35 @@
 <template>
+    <div>
+    <!-- Always visible controls -->
+    <div class="mb-2">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 space-y-3">
+            <!-- Iteration -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-sm font-medium text-gray-700">Iteration</label>
+                    <span class="text-sm text-gray-500">{{model.iteration}}</span>
+                </div>
+                <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                       min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
+            </div>
+
+            <!-- Angle -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-sm font-medium text-gray-700">Angle</label>
+                    <span class="text-sm text-gray-500">{{model.stepAngle}}°</span>
+                </div>
+                <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                       min="0" max="180" step="1" v-model="model.stepAngle" @input="emitUpdate">
+            </div>
+        </div>
+    </div>
+
     <div class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden transition-all duration-300 ease-in-out flex flex-col"
-         :class="isCollapsed ? 'w-12 h-12' : 'w-80 h-screen'">
+         :class="isCollapsed ? 'w-11 h-11' : 'w-80 h-screen'">
 
         <!-- Header with collapse button -->
-        <div class="flex items-center justify-between p-3 border-b border-gray-200 bg-gray-50 flex-shrink-0">
+        <div class="flex items-center justify-between p-2 border-b border-gray-200 bg-gray-50 flex-shrink-0">
             <h2 v-if="!isCollapsed" class="text-lg font-semibold text-gray-800">L-System</h2>
             <button @click="toggleCollapse"
                     class="p-1 rounded hover:bg-gray-200 transition-colors"
@@ -17,173 +43,143 @@
             </button>
         </div>
 
-        <!-- Iteration slider for collapsed state -->
-        <div v-if="isCollapsed" class="p-3">
-            <div>
-                <div class="flex justify-between items-center mb-2">
-                    <label class="text-sm font-medium text-gray-700">Iteration</label>
-                    <span class="text-sm text-gray-500">{{model.iteration}}</span>
-                </div>
-                <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-                       min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
-            </div>
-        </div>
-
-        <!-- Full panel content -->
-        <div v-if="!isCollapsed" class="flex-1 overflow-y-auto">
-            <!-- L-System selection and name -->
-            <div class="p-3 border-b border-gray-200 bg-gray-50 space-y-3">
-                <!-- System Name -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">System Name</label>
-                    <input v-model="model.name" @input="emitUpdate"
-                           class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                           placeholder="Enter your L-System name">
-                </div>
-
-                <!-- Preset Selection -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Presets</label>
-                    <select :value="chosen" @change="onPresetChange"
-                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="-1">Choose from presets...</option>
-                        <option :key='i' v-for="(f,i) in figureCollection" :value="i">{{f.name}}</option>
-                    </select>
-                </div>
-
-                <!-- Share Button -->
-                <button @click="shareConfig"
-                        class="w-full px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
-                    </svg>
-                    Share URL
-                </button>
-            </div>
-
-            <!-- Main Settings -->
-            <div class="p-3 space-y-3">
-                <!-- Iteration -->
-                <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Iteration</label>
-                        <span class="text-sm text-gray-500">{{model.iteration}}</span>
-                    </div>
-                    <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-                           min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
-                </div>
-
-                <!-- Angle -->
-                <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Angle</label>
-                        <span class="text-sm text-gray-500">{{model.stepAngle}}°</span>
-                    </div>
-                    <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-                           min="0" max="180" step="1" v-model="model.stepAngle" @input="emitUpdate">
-                </div>
-
-                <!-- Axiom -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Axiom</label>
-                    <input v-model="model.axiom" @input="emitUpdate"
-                           class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <!-- Growth Rate and Max Iterations -->
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- Growth Rate -->
+        <!-- Main content area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Full panel content -->
+            <div v-if="!isCollapsed" class="flex-1 overflow-y-auto">
+                <!-- L-System selection and name -->
+                <div class="p-3 border-b border-gray-200 bg-gray-50 space-y-3">
+                    <!-- System Name -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Growth Rate</label>
-                        <div class="flex items-center gap-2">
-                            <input v-model="model.power" @input="emitUpdate"
-                                   class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <span class="text-sm text-gray-500 whitespace-nowrap">^</span>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">System Name</label>
+                        <input v-model="model.name" @input="emitUpdate"
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Enter your L-System name">
+                    </div>
+
+                    <!-- Preset Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Presets</label>
+                        <select :value="chosen" @change="onPresetChange"
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="-1">Choose from presets...</option>
+                            <option :key='i' v-for="(f,i) in figureCollection" :value="i">{{f.name}}</option>
+                        </select>
+                    </div>
+
+                    <!-- Share Button -->
+                    <button @click="shareConfig"
+                            class="w-full px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                        </svg>
+                        Share URL
+                    </button>
+                </div>
+
+                <!-- Main Settings -->
+                <div class="p-3 space-y-3">
+                    <!-- Axiom -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Axiom</label>
+                        <input v-model="model.axiom" @input="emitUpdate"
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- Growth Rate and Max Iterations -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Growth Rate -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Growth Rate</label>
+                            <div class="flex items-center gap-2">
+                                <input v-model="model.power" @input="emitUpdate"
+                                       class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="text-sm text-gray-500 whitespace-nowrap">^</span>
+                            </div>
+                        </div>
+
+                        <!-- Max Iterations -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Max Iterations</label>
+                            <input type="number" v-model="model.iterations_max" @input="emitUpdate"
+                                   class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   min="1" max="20">
                         </div>
                     </div>
 
-                    <!-- Max Iterations -->
+                    <!-- Rules -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Max Iterations</label>
-                        <input type="number" v-model="model.iterations_max" @input="emitUpdate"
-                               class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                               min="1" max="20">
-                    </div>
-                </div>
-
-                <!-- Rules -->
-                <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Rules</label>
-                        <button @click="addRule"
-                                class="px-2 py-1 text-blue-600 hover:text-blue-800 hover:bg-blue-50 text-sm font-medium rounded transition-colors">
-                            + Add
-                        </button>
-                    </div>
-                    <div class="space-y-2 mb-4">
-                        <div v-for="key in Object.keys(model.rules)" :key="key"
-                             class="bg-gray-50 border border-gray-200 rounded p-2">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="flex items-center gap-1">
-                                    <input v-model="symbolInputs[key]"
-                                           @change="onSymbolChange(key, symbolInputs[key])"
-                                           @keypress="onSymbolKeypress"
-                                           class="w-8 h-8 text-center font-mono border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-                                           maxlength="1"/>
-                                    <button @click="toggleCase(key)"
-                                            class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                                            :title="isUpperCase(key) ? 'Switch to lowercase' : 'Switch to uppercase'">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                  d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                                        </svg>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-medium text-gray-700">Rules</label>
+                            <button @click="addRule"
+                                    class="px-2 py-1 text-blue-600 hover:text-blue-800 hover:bg-blue-50 text-sm font-medium rounded transition-colors">
+                                + Add
+                            </button>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div v-for="key in Object.keys(model.rules)" :key="key"
+                                 class="bg-gray-50 border border-gray-200 rounded p-2">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-1">
+                                        <input v-model="symbolInputs[key]"
+                                               @change="onSymbolChange(key, symbolInputs[key])"
+                                               @keypress="onSymbolKeypress"
+                                               class="w-8 h-8 text-center font-mono border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                                               maxlength="1"/>
+                                        <button @click="toggleCase(key)"
+                                                class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                                :title="isUpperCase(key) ? 'Switch to lowercase' : 'Switch to uppercase'">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <button @click="removeRule(key)"
+                                            class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-red-500 rounded-full transition-colors">
+                                        ×
                                     </button>
                                 </div>
-                                <button @click="removeRule(key)"
-                                        class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-red-500 rounded-full transition-colors">
-                                    ×
-                                </button>
-                            </div>
-                            <textarea v-model="model.rules[key]" @input="emitUpdate"
-                                      class="w-full px-2 py-1 border border-gray-300 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none mb-2"
-                                      rows="1" placeholder="Rule"></textarea>
-                                                        <!-- Display settings only for uppercase letters (that draw) -->
-                            <div v-if="isDrawingSymbol(key)" class="space-y-2">
-                                <div class="flex items-center gap-2">
-                                    <label class="text-xs text-gray-600 w-12">Color:</label>
-                                    <input type="color" v-model="model.drawOptions[key].color" @input="emitUpdate"
-                                           class="w-6 h-6 rounded cursor-pointer border border-gray-300">
+                                <textarea v-model="model.rules[key]" @input="emitUpdate"
+                                          class="w-full px-2 py-1 border border-gray-300 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none mb-2"
+                                          rows="1" placeholder="Rule"></textarea>
+                                                                <!-- Display settings only for uppercase letters (that draw) -->
+                                <div v-if="isDrawingSymbol(key)" class="space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <label class="text-xs text-gray-600 w-12">Color:</label>
+                                        <input type="color" v-model="model.drawOptions[key].color" @input="emitUpdate"
+                                               class="w-6 h-6 rounded cursor-pointer border border-gray-300">
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="text-xs text-gray-600 w-12">Width:</label>
+                                        <input type="number" v-model="model.drawOptions[key].lineWidth" @input="emitUpdate"
+                                               class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                               min="1" max="10">
+                                        <label class="text-xs text-gray-600 w-12">Length:</label>
+                                        <input type="number" v-model="model.drawOptions[key].step" @input="emitUpdate"
+                                               class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                               min="0.1" max="5" step="0.1">
+                                    </div>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <label class="text-xs text-gray-600 w-12">Width:</label>
-                                    <input type="number" v-model="model.drawOptions[key].lineWidth" @input="emitUpdate"
-                                           class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                           min="1" max="10">
-                                    <label class="text-xs text-gray-600 w-12">Length:</label>
-                                    <input type="number" v-model="model.drawOptions[key].step" @input="emitUpdate"
-                                           class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                           min="0.1" max="5" step="0.1">
+                                <!-- Note for lowercase letters -->
+                                <div v-else class="text-xs text-gray-500 italic">
+                                    Lowercase letters are not rendered
                                 </div>
-                            </div>
-                            <!-- Note for lowercase letters -->
-                            <div v-else class="text-xs text-gray-500 italic">
-                                Lowercase letters are not rendered
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
 
         <!-- Collapsed State -->
-        <div v-else class="flex-1 flex items-center justify-center">
+        <div v-if="isCollapsed" class="flex-1 flex items-center justify-center">
             <div class="text-gray-400 text-xs transform -rotate-90 whitespace-nowrap">
-                L-System
             </div>
         </div>
     </div>
+</div>
 </template>
 
 <script setup lang="ts">
