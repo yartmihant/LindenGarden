@@ -1,68 +1,111 @@
 <template>
     <div class="fixed inset-0 w-full h-full bg-gray-100">
-        <!-- Canvas на весь экран -->
+        <!-- Full screen canvas -->
         <canvas id="canvas" class="absolute w-full h-full"></canvas>
 
-        <!-- Floating панель поверх canvas -->
+        <!-- Left panel - L-System Form -->
         <LSystemForm
             :model="model"
             :figureCollection="figureCollection"
             v-model:chosen="chosen"
             @update:model="onModelUpdate"
+            @share-config="shareCurrentConfig"
             class="absolute top-4 left-4 z-10"
         />
+
+        <!-- Right panel - Help Panel -->
+        <HelpPanel class="absolute top-4 right-4 z-10" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import type { LSystemModelState} from '@/types';
-import { generateLProgram, drawLSystem } from '@/LSystem'; // Импорт функций генерации и отрисовки L-системы
-import LSystemForm from '@/LSystemForm.vue'; // Импорт компонента формы
-import LSystemCollection from '@/LSystemCollection'; // Импорт коллекции L-систем
+import { generateLProgram, drawLSystem } from '@/LSystem'; // Import L-System generation and drawing functions
+import LSystemForm from '@/LSystemForm.vue'; // Import form component
+import HelpPanel from '@/HelpPanel.vue'; // Import help panel component
+import LSystemCollection from '@/LSystemCollection'; // Import L-System collection
+import { readLSystemFromUrl, generateLSystemUrl, copyUrlToClipboard } from '@/urlUtils'; // Import URL utilities
 
-const figureCollection = LSystemCollection; // Коллекция фигур
-const chosen = ref(0); // Индекс выбранной фигуры
+const figureCollection = LSystemCollection; // Collection of figures
+const chosen = ref(0); // Index of selected figure
 
 const model = ref<LSystemModelState>({ ...figureCollection[chosen.value] });
 
 watch(chosen, (val: number) => {
-    model.value = { ...figureCollection[val] };
-    render();
+    if (val >= 0 && val < figureCollection.length) {
+        model.value = { ...figureCollection[val] };
+        render();
+    }
+    // For val = -1 (custom system) do nothing,
+    // as the model already contains the custom configuration
 });
 
-function onModelUpdate(newModel: any) { // Обработка обновления модели
-    model.value = { ...newModel }; // Обновляем модель
-    render(); // Перерисовываем
+function onModelUpdate(newModel: any) { // Handle model update
+    model.value = { ...newModel }; // Update model
+    render(); // Redraw
 }
 
-let isDragging = false; // Флаг перетаскивания мышью
-let lastMouseX = 0; // Последняя позиция мыши X
-let lastMouseY = 0; // Последняя позиция мыши Y
-let lastTouchDist = 0; // Последнее расстояние между двумя пальцами
-let lastTouchCenter = { x: 0, y: 0 }; // Последний центр между двумя пальцами
-
-function getTouchDist(e: TouchEvent) { // Получить расстояние между двумя пальцами
-    if (e.touches.length < 2) return 0; // Если пальцев меньше двух — 0
-    const dx = e.touches[0].clientX - e.touches[1].clientX; // Разница по X
-    const dy = e.touches[0].clientY - e.touches[1].clientY; // Разница по Y
-
-    return Math.sqrt(dx * dx + dy * dy); // Евклидово расстояние
+// Function to read configuration from URL on page load
+function loadConfigFromUrl() {
+    const urlConfig = readLSystemFromUrl();
+    if (urlConfig) {
+        // If configuration is loaded from URL, use it instead of default
+        model.value = {
+            name: urlConfig.name || 'Loaded L-System',
+            axiom: urlConfig.axiom || 'F',
+            stepAngle: urlConfig.stepAngle || 90,
+            rules: urlConfig.rules || { 'F': 'F+F-F-F+F' },
+            drawOptions: urlConfig.drawOptions || { 'F': { color: '#000000', lineWidth: 2, step: 1 } },
+            camera: urlConfig.camera || { x: 0, y: 0, angle: 0, scale: 1 },
+            power: urlConfig.power || 2,
+            iteration: urlConfig.iteration || 1,
+            iterations_max: urlConfig.iterations_max || 10,
+        };
+        chosen.value = -1; // Set to -1 to show this is a custom configuration
+        render();
+    }
 }
 
-function getTouchCenter(e: TouchEvent) { // Получить центр между двумя пальцами
-    if (e.touches.length < 2) return { x: 0, y: 0 }; // Если пальцев меньше двух — центр (0,0)
+// Function to generate and copy URL with current configuration
+async function shareCurrentConfig() {
+    try {
+        const url = generateLSystemUrl(model.value);
+        await copyUrlToClipboard(url);
+        alert('URL copied to clipboard!\n\n' + url);
+    } catch (error) {
+        console.error('Error copying URL:', error);
+        alert('Failed to copy URL');
+    }
+}
+
+let isDragging = false; // Mouse dragging flag
+let lastMouseX = 0; // Last mouse X position
+let lastMouseY = 0; // Last mouse Y position
+let lastTouchDist = 0; // Last distance between two fingers
+let lastTouchCenter = { x: 0, y: 0 }; // Last center between two fingers
+
+function getTouchDist(e: TouchEvent) { // Get distance between two fingers
+    if (e.touches.length < 2) return 0; // If less than two fingers — 0
+    const dx = e.touches[0].clientX - e.touches[1].clientX; // Difference in X
+    const dy = e.touches[0].clientY - e.touches[1].clientY; // Difference in Y
+
+    return Math.sqrt(dx * dx + dy * dy); // Euclidean distance
+}
+
+function getTouchCenter(e: TouchEvent) { // Get center between two fingers
+    if (e.touches.length < 2) return { x: 0, y: 0 }; // If less than two fingers — center (0,0)
 
     return {
-        x: (e.touches[0].clientX + e.touches[1].clientX) / 2, // Среднее по X
-        y: (e.touches[0].clientY + e.touches[1].clientY) / 2  // Среднее по Y
+        x: (e.touches[0].clientX + e.touches[1].clientX) / 2, // Average X
+        y: (e.touches[0].clientY + e.touches[1].clientY) / 2  // Average Y
     };
 }
 
-function render() { // Функция отрисовки L-системы
-    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Получаем канвас
-    const ctx = canvas.getContext('2d')!; // Получаем контекст рисования
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // Очищаем канвас
+function render() { // L-System rendering function
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Get canvas
+    const ctx = canvas.getContext('2d')!; // Get drawing context
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear canvas
 
     const program = generateLProgram(
         model.value.axiom,
@@ -71,7 +114,7 @@ function render() { // Функция отрисовки L-системы
         Number(model.value.power)
     )
 
-    drawLSystem({ // Вызываем функцию отрисовки L-системы
+    drawLSystem({ // Call L-System drawing function
         ctx,
         canvas,
         program,
@@ -79,71 +122,74 @@ function render() { // Функция отрисовки L-системы
         drawOptions: model.value.drawOptions,
         power: model.value.power,
         iteration: model.value.iteration,
-        camera: model.value.camera, // Параметры камеры,
+        camera: model.value.camera, // Camera parameters
     });
 }
 
-function resizeCanvasAndCamera() { // Изменение размера канваса и камеры
-    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Получаем канвас
+function resizeCanvasAndCamera() { // Resize canvas and camera
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Get canvas
 
-    // Принудительно устанавливаем размеры
+    // Force set dimensions
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    render(); // Перерисовываем
+    render(); // Redraw
 }
 
-onMounted(() => { // Хук, вызываемый при монтировании компонента
-    // Принудительно обновляем размеры несколько раз
+onMounted(() => { // Hook called on component mount
+    // Load configuration from URL if available
+    loadConfigFromUrl();
+
+    // Force resize several times
     setTimeout(() => resizeCanvasAndCamera(), 0);
     setTimeout(() => resizeCanvasAndCamera(), 100);
     setTimeout(() => resizeCanvasAndCamera(), 500);
 
-    window.addEventListener('resize', () => { // При изменении размера окна
-        resizeCanvasAndCamera(); // Пересчитываем размеры
+    window.addEventListener('resize', () => { // On window resize
+        resizeCanvasAndCamera(); // Recalculate dimensions
     });
 
-    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Получаем канвас
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement; // Get canvas
 
-    // Мышь
-    canvas.addEventListener('mousedown', (e) => { // Нажатие мыши
-        isDragging = true; // Включаем перетаскивание
-        const rect = canvas.getBoundingClientRect(); // Получаем границы канваса
-        lastMouseX = e.clientX - rect.left; // Сохраняем позицию X
-        lastMouseY = e.clientY - rect.top; // Сохраняем позицию Y
-    });
-
-    canvas.addEventListener('mousemove', (e) => { // Движение мыши
-        if (!isDragging) return; // Если не перетаскиваем — выходим
-        const rect = canvas.getBoundingClientRect(); // Границы канваса
-        const x = e.clientX - rect.left; // Текущий X
-        const y = e.clientY - rect.top; // Текущий Y
-        const dx = x - lastMouseX; // Смещение по X
-        const dy = y - lastMouseY; // Смещение по Y
-        lastMouseX = x; // Обновляем X
-        lastMouseY = y; // Обновляем Y
-        model.value.camera.x += dx; // Сдвигаем камеру по X
-        model.value.camera.y += dy; // Сдвигаем камеру по Y
-        render(); // Перерисовываем
-    });
-    canvas.addEventListener('mouseup', () => { // Отпускание мыши
-        isDragging = false; // Отключаем перетаскивание
-    });
-    canvas.addEventListener('mouseleave', () => { // Уход мыши с канваса
-        isDragging = false; // Отключаем перетаскивание
+    // Mouse events
+    canvas.addEventListener('mousedown', (e) => { // Mouse down
+        isDragging = true; // Enable dragging
+        const rect = canvas.getBoundingClientRect(); // Get canvas bounds
+        lastMouseX = e.clientX - rect.left; // Save X position
+        lastMouseY = e.clientY - rect.top; // Save Y position
     });
 
-    // Колесо мыши (zoom)
-    canvas.addEventListener('wheel', (e) => { // Прокрутка колеса мыши
+    canvas.addEventListener('mousemove', (e) => { // Mouse move
+        if (!isDragging) return; // If not dragging — exit
+        const rect = canvas.getBoundingClientRect(); // Canvas bounds
+        const x = e.clientX - rect.left; // Current X
+        const y = e.clientY - rect.top; // Current Y
+        const dx = x - lastMouseX; // X offset
+        const dy = y - lastMouseY; // Y offset
+        lastMouseX = x; // Update X
+        lastMouseY = y; // Update Y
+        model.value.camera.x += dx; // Move camera X
+        model.value.camera.y += dy; // Move camera Y
+        render(); // Redraw
+    });
+    canvas.addEventListener('mouseup', () => { // Mouse up
+        isDragging = false; // Disable dragging
+    });
+    canvas.addEventListener('mouseleave', () => { // Mouse leave canvas
+        isDragging = false; // Disable dragging
+    });
+
+    // Mouse wheel (zoom)
+    canvas.addEventListener('wheel', (e) => { // Mouse wheel scroll
         const canvas = document.getElementById('canvas') as HTMLCanvasElement;
-        e.preventDefault(); // Предотвращаем стандартное поведение
-        const scaleAmount = e.deltaY < 0 ? 1.1 : 0.9; // Определяем масштаб (увеличение/уменьшение)
-        const rect = canvas.getBoundingClientRect(); // Boundaries канваса
-        const cx = e.clientX - rect.left; // Координата X курсора
-        const cy = e.clientY - rect.top; // Координата Y курсора
-        model.value.camera.x = cx - (cx - model.value.camera.x) * scaleAmount + (scaleAmount-1)*canvas.width / 2; // Центрируем масштаб относительно курсора
+        e.preventDefault(); // Prevent default behavior
+        const scaleAmount = e.deltaY < 0 ? 1.1 : 0.9; // Determine scale (zoom in/out)
+        const rect = canvas.getBoundingClientRect(); // Canvas boundaries
+        const cx = e.clientX - rect.left; // Cursor X coordinate
+        const cy = e.clientY - rect.top; // Cursor Y coordinate
+        model.value.camera.x = cx - (cx - model.value.camera.x) * scaleAmount + (scaleAmount-1)*canvas.width / 2; // Center zoom relative to cursor
         model.value.camera.y = cy - (cy - model.value.camera.y) * scaleAmount + (scaleAmount-1)*canvas.height / 2;
-        model.value.camera.scale *= scaleAmount; // Применяем масштаб
-        render(); // Перерисовываем
+        model.value.camera.scale *= scaleAmount; // Apply scale
+        render(); // Redraw
     }, { passive: false });
 
     // Touch

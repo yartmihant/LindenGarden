@@ -126,7 +126,7 @@ function drawLSystem(state: {
                 }
             }
 
-            if (/[A-ZА-Я]/.test(ch)) { // Большая буква — рисуем
+            if (/[A-ZА-Я]/.test(ch)) { // Большая буква — рисуем и перемещаемся
 
                 ctx.strokeStyle = '#000000';
                 ctx.lineWidth = 1;
@@ -146,7 +146,9 @@ function drawLSystem(state: {
 
                 ctx.lineTo(...toPixels(turtle, camera, canvas, power, iteration));
                 ctx.stroke();
-            } // Маленькая буква — ничего не делаем
+            } else if (/[a-zа-я]/.test(ch)) { // Маленькая буква — ничего не делаем
+                // Строчные буквы полностью игнорируются (нет перемещения, нет рисования)
+            }
 
             // Повороты
             if (ch === '+') {

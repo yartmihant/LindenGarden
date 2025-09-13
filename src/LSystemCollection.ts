@@ -4,7 +4,7 @@ import type { LSystemModelState } from '@/types';
 
 const LSystemCollection: LSystemModelState[] = [
     {
-        name: 'Дерево Пифагора',
+        name: 'Pythagoras Tree',
         axiom: 'L',
         stepAngle: 45,
         rules: {
@@ -21,7 +21,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 10,
     },
     {
-        name: 'Кривая Госпера',
+        name: 'Gosper Curve',
         axiom: 'A',
         stepAngle: 60,
         rules: {
@@ -32,32 +32,32 @@ const LSystemCollection: LSystemModelState[] = [
             'A': { color: '#2f0272', lineWidth: 1, step: 1 },
             'B': { color: '#2f0272', lineWidth: 1, step: 1 },
         },
-        camera: { x: 0, y: 0, angle: 0, scale:1 },
-        power: 3,
+        camera: { x: 0, y: 0, angle: 0, scale:2 },
+        power: 2.71,
         iteration: 3,
         iterations_max: 5,
     },
+    // {
+    //     name: 'Dragon Curve',
+    //     axiom: 'FA',
+    //     stepAngle: 90,
+    //     rules: {
+    //         'A': 'A+BF+',
+    //         'B': '-FA-B',
+    //         'F': 'F',
+    //     },
+    //     drawOptions: {
+    //         'A': { color: '#ee2a2a', lineWidth: 2, step: 1 },
+    //         'B': { color: '#cc0000', lineWidth: 2, step: 1 },
+    //         'F': { color: '#ea0a0a', lineWidth: 2, step: 1 },
+    //     },
+    //     camera: { x: 0, y: 0, angle: 0, scale:1 },
+    //     power: 1.5,
+    //     iteration: 3,
+    //     iterations_max: 12,
+    // },
     {
-        name: 'Кривая дракона',
-        axiom: 'FA',
-        stepAngle: 90,
-        rules: {
-            'A': 'A+BF+',
-            'B': '-FA-B',
-            'F': 'F',
-        },
-        drawOptions: {
-            'A': { color: '#ee2a2a', lineWidth: 2, step: 1 },
-            'B': { color: '#cc0000', lineWidth: 2, step: 1 },
-            'F': { color: '#ea0a0a', lineWidth: 2, step: 1 },
-        },
-        camera: { x: 0, y: 0, angle: 0, scale:1 },
-        power: 1.5,
-        iteration: 3,
-        iterations_max: 12,
-    },
-    {
-        name: 'Снежинка Коха',
+        name: 'Koch Snowflake',
         axiom: 'F--F--F',
         stepAngle: 60,
         rules: {
@@ -68,11 +68,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 2,
-        iteration: 1, // Количество итераций
-        iterations_max: 6, // Максимальное количество итераций
+        iteration: 1, // Number of iterations
+        iterations_max: 6, // Maximum number of iterations
     },
     {
-        name: 'Кривая Леви',
+        name: 'Levy Curve',
         axiom: 'F',
         stepAngle: 45,
         rules: {
@@ -87,7 +87,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 10,
     },
     {
-        name: 'Треугольник Серпинского',
+        name: 'Sierpinski Triangle',
         axiom: 'F-G-G',
         stepAngle: 120,
         rules: {
@@ -104,7 +104,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 5,
     },
     {
-        name: 'Фрактальная трава',
+        name: 'Fractal Grass',
         axiom: 'X',
         stepAngle: 25,
         rules: {
@@ -121,7 +121,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 5,
     },
     {
-        name: 'Ледяной фрактал',
+        name: 'Ice Fractal',
         axiom: 'F+F+F+F',
         stepAngle: 90,
         rules: {
@@ -136,7 +136,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 5,
     },
     {
-        name: 'Мозайка Пенроуза',
+        name: 'Penrose Tiling',
         axiom: '[B]++[B]++[B]++[B]++[B]',
         stepAngle: 36,
         rules: {
@@ -157,7 +157,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 6,
     },
     {
-        name: 'Кривая Коши',
+        name: 'Cauchy Curve',
         axiom: 'F',
         stepAngle: 80,
         rules: {
@@ -172,7 +172,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 5,
     },
     {
-        name: 'Кривая Гильберта',
+        name: 'Hilbert Curve',
         axiom: 'lFl+F+lFl',
         stepAngle: 90,
         rules: {
@@ -189,7 +189,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 5,
     },
     {
-        name: 'Кривая Пеано',
+        name: 'Peano Curve',
         axiom: '++Fa',
         stepAngle: 22.5,
         rules: {
@@ -207,7 +207,7 @@ const LSystemCollection: LSystemModelState[] = [
         iterations_max: 4,
     },
     {
-        name: 'Крест-квадрат',
+        name: 'Cross-Square',
         axiom: 'A+A+A+A+',
         stepAngle: 90,
         rules: {

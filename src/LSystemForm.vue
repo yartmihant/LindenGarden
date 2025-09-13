@@ -2,12 +2,12 @@
     <div class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden transition-all duration-300 ease-in-out flex flex-col"
          :class="isCollapsed ? 'w-12 h-12' : 'w-80 h-screen'">
 
-        <!-- Заголовок с кнопкой сворачивания -->
+        <!-- Header with collapse button -->
         <div class="flex items-center justify-between p-3 border-b border-gray-200 bg-gray-50 flex-shrink-0">
             <h2 v-if="!isCollapsed" class="text-lg font-semibold text-gray-800">L-System</h2>
             <button @click="toggleCollapse"
                     class="p-1 rounded hover:bg-gray-200 transition-colors"
-                    :title="isCollapsed ? 'Развернуть панель' : 'Свернуть панель'">
+                    :title="isCollapsed ? 'Expand panel' : 'Collapse panel'">
                 <svg class="w-5 h-5 text-gray-600 transition-transform duration-300"
                      :class="isCollapsed ? 'rotate-180' : ''"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -17,11 +17,11 @@
             </button>
         </div>
 
-        <!-- Ползунок итераций для свернутого состояния -->
+        <!-- Iteration slider for collapsed state -->
         <div v-if="isCollapsed" class="p-3">
             <div>
                 <div class="flex justify-between items-center mb-2">
-                    <label class="text-sm font-medium text-gray-700">Итерация</label>
+                    <label class="text-sm font-medium text-gray-700">Iteration</label>
                     <span class="text-sm text-gray-500">{{model.iteration}}</span>
                 </div>
                 <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
@@ -29,63 +29,117 @@
             </div>
         </div>
 
-        <!-- Полный контент панели -->
+        <!-- Full panel content -->
         <div v-if="!isCollapsed" class="flex-1 overflow-y-auto">
-            <!-- Выбор L-системы -->
-            <div class="p-3 border-b border-gray-200 bg-gray-50">
-                <select :value="chosen" @change="onPresetChange"
-                        class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option :key='i' v-for="(f,i) in figureCollection" :value="i">{{f.name}}</option>
-                </select>
+            <!-- L-System selection and name -->
+            <div class="p-3 border-b border-gray-200 bg-gray-50 space-y-3">
+                <!-- System Name -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">System Name</label>
+                    <input v-model="model.name" @input="emitUpdate"
+                           class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter your L-System name">
+                </div>
+
+                <!-- Preset Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Presets</label>
+                    <select :value="chosen" @change="onPresetChange"
+                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="-1">Choose from presets...</option>
+                        <option :key='i' v-for="(f,i) in figureCollection" :value="i">{{f.name}}</option>
+                    </select>
+                </div>
+
+                <!-- Share Button -->
+                <button @click="shareConfig"
+                        class="w-full px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                    </svg>
+                    Share URL
+                </button>
             </div>
 
-            <!-- Основные настройки -->
+            <!-- Main Settings -->
             <div class="p-3 space-y-3">
-                <!-- Итерация -->
+                <!-- Iteration -->
                 <div>
                     <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Итерация</label>
+                        <label class="text-sm font-medium text-gray-700">Iteration</label>
                         <span class="text-sm text-gray-500">{{model.iteration}}</span>
                     </div>
                     <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
                            min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
                 </div>
 
-                <!-- Угол -->
+                <!-- Angle -->
                 <div>
                     <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Угол</label>
+                        <label class="text-sm font-medium text-gray-700">Angle</label>
                         <span class="text-sm text-gray-500">{{model.stepAngle}}°</span>
                     </div>
                     <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
                            min="0" max="180" step="1" v-model="model.stepAngle" @input="emitUpdate">
                 </div>
 
-                <!-- Аксиома -->
+                <!-- Axiom -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Начало</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Axiom</label>
                     <input v-model="model.axiom" @input="emitUpdate"
                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <!-- Правила -->
+                <!-- Growth Rate and Max Iterations -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Growth Rate -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Growth Rate</label>
+                        <div class="flex items-center gap-2">
+                            <input v-model="model.power" @input="emitUpdate"
+                                   class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <span class="text-sm text-gray-500 whitespace-nowrap">^</span>
+                        </div>
+                    </div>
+
+                    <!-- Max Iterations -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Max Iterations</label>
+                        <input type="number" v-model="model.iterations_max" @input="emitUpdate"
+                               class="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               min="1" max="20">
+                    </div>
+                </div>
+
+                <!-- Rules -->
                 <div>
                     <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-700">Правила</label>
+                        <label class="text-sm font-medium text-gray-700">Rules</label>
                         <button @click="addRule"
                                 class="px-2 py-1 text-blue-600 hover:text-blue-800 hover:bg-blue-50 text-sm font-medium rounded transition-colors">
-                            + Добавить
+                            + Add
                         </button>
                     </div>
-                    <div class="space-y-2">
+                    <div class="space-y-2 mb-4">
                         <div v-for="key in Object.keys(model.rules)" :key="key"
                              class="bg-gray-50 border border-gray-200 rounded p-2">
                             <div class="flex items-center justify-between mb-2">
-                                                                <input v-model="symbolInputs[key]"
-                                       @change="onSymbolChange(key, symbolInputs[key])"
-                                       @keypress="onSymbolKeypress"
-                                       class="w-8 h-8 text-center font-mono border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-                                       maxlength="1"/>
+                                <div class="flex items-center gap-1">
+                                    <input v-model="symbolInputs[key]"
+                                           @change="onSymbolChange(key, symbolInputs[key])"
+                                           @keypress="onSymbolKeypress"
+                                           class="w-8 h-8 text-center font-mono border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                                           maxlength="1"/>
+                                    <button @click="toggleCase(key)"
+                                            class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                            :title="isUpperCase(key) ? 'Switch to lowercase' : 'Switch to uppercase'">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                        </svg>
+                                    </button>
+                                </div>
                                 <button @click="removeRule(key)"
                                         class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-red-500 rounded-full transition-colors">
                                     ×
@@ -93,46 +147,37 @@
                             </div>
                             <textarea v-model="model.rules[key]" @input="emitUpdate"
                                       class="w-full px-2 py-1 border border-gray-300 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none mb-2"
-                                      rows="1" placeholder="Правило"></textarea>
-                                                        <!-- Настройки отображения только для заглавных букв (которые рисуют) -->
+                                      rows="1" placeholder="Rule"></textarea>
+                                                        <!-- Display settings only for uppercase letters (that draw) -->
                             <div v-if="isDrawingSymbol(key)" class="space-y-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-xs text-gray-600 w-12">Цвет:</label>
+                                    <label class="text-xs text-gray-600 w-12">Color:</label>
                                     <input type="color" v-model="model.drawOptions[key].color" @input="emitUpdate"
                                            class="w-6 h-6 rounded cursor-pointer border border-gray-300">
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <label class="text-xs text-gray-600 w-12">Толщина:</label>
+                                    <label class="text-xs text-gray-600 w-12">Width:</label>
                                     <input type="number" v-model="model.drawOptions[key].lineWidth" @input="emitUpdate"
                                            class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
                                            min="1" max="10">
-                                    <label class="text-xs text-gray-600 w-12">Длина:</label>
+                                    <label class="text-xs text-gray-600 w-12">Length:</label>
                                     <input type="number" v-model="model.drawOptions[key].step" @input="emitUpdate"
                                            class="w-12 px-1 py-1 border border-gray-300 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-blue-500"
                                            min="0.1" max="5" step="0.1">
                                 </div>
                             </div>
-                            <!-- Пояснение для строчных букв -->
+                            <!-- Note for lowercase letters -->
                             <div v-else class="text-xs text-gray-500 italic">
-                                Строчные буквы не отрисовываются (только перемещение)
+                                Lowercase letters are not rendered
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Степень роста -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Степень роста</label>
-                    <div class="flex items-center gap-2">
-                        <input v-model="model.power" @input="emitUpdate"
-                               class="w-16 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <span class="text-sm text-gray-500">^ {{model.iteration}}</span>
-                    </div>
-                </div>
             </div>
         </div>
 
-        <!-- Свернутое состояние -->
+        <!-- Collapsed State -->
         <div v-else class="flex-1 flex items-center justify-center">
             <div class="text-gray-400 text-xs transform -rotate-90 whitespace-nowrap">
                 L-System
@@ -150,18 +195,27 @@ const props = defineProps<{
     figureCollection: LSystemModelState[],
     chosen: number
 }>();
-const emit = defineEmits(['update:model', 'update:chosen', 'preset-change']);
+const emit = defineEmits(['update:model', 'update:chosen', 'preset-change', 'share-config']);
 
 const { model, figureCollection } = toRefs(props);
 const symbolInputs = reactive<Record<string, string>>({});
 const isCollapsed = ref(false);
 
-// Инициализация symbolInputs при изменении модели
+// Initialize symbolInputs when model changes
 watch(model, (newModel) => {
     Object.keys(newModel.rules).forEach(key => {
         symbolInputs[key] = key;
     });
 }, { immediate: true });
+
+// Reset preset selection when system name changes
+watch(() => model.value.name, (newName, oldName) => {
+    if (newName !== oldName && props.chosen >= 0) {
+        // If user changed the name and a preset was selected,
+        // reset selection to "Choose from presets..."
+        emit('update:chosen', -1);
+    }
+});
 
 function toggleCollapse() {
     isCollapsed.value = !isCollapsed.value;
@@ -172,27 +226,35 @@ function emitUpdate() {
 }
 
 function onPresetChange(event: Event) {
-    const val = Number((event.target as HTMLSelectElement).value);
-    emit('update:chosen', val);
+    const val = (event.target as HTMLSelectElement).value;
+    // If "Choose from presets..." option is selected (value="-1"), do nothing
+    if (val === "-1") return;
+
+    const numVal = Number(val);
+    emit('update:chosen', numVal);
 }
 
 function addRule() {
-    // Найти первую свободную английскую букву (A-Z)
+    // Iterate through slots A-Z, checking pairs (A,a), (B,b), etc.
     for (let code = 'A'.charCodeAt(0); code <= 'Z'.charCodeAt(0); code++) {
-        const letter = String.fromCharCode(code);
-        if (!model.value.rules[letter]) {
-            model.value.rules[letter] = '';
-            model.value.drawOptions[letter] = {
+        const upperLetter = String.fromCharCode(code);
+        const lowerLetter = String.fromCharCode(code + 32); // +32 to convert to lowercase
+
+        // If both cases are free, use uppercase letter
+        if (!model.value.rules[upperLetter] && !model.value.rules[lowerLetter]) {
+            model.value.rules[upperLetter] = '';
+            model.value.drawOptions[upperLetter] = {
                 color: '#000000',
                 lineWidth: 1,
                 step: 1
             };
-            symbolInputs[letter] = letter;
+            symbolInputs[upperLetter] = upperLetter;
             emitUpdate();
             return;
         }
     }
-    // Если все буквы A-Z заняты, ничего не добавляем
+
+    // If all pairs are occupied, don't add anything
     nextTick(() => {
         const inputs = document.querySelectorAll('input[maxlength="1"]');
         if (inputs.length) (inputs[inputs.length-1] as HTMLInputElement).focus();
@@ -200,6 +262,16 @@ function addRule() {
 }
 
 function removeRule(key: string) {
+    // Replace all occurrences of the deleted letter with empty string in all rules
+    for (const ruleKey in model.value.rules) {
+        if (ruleKey !== key) {
+            model.value.rules[ruleKey] = model.value.rules[ruleKey].replaceAll(key, '');
+        }
+    }
+
+    // Also replace in axiom
+    model.value.axiom = model.value.axiom.replaceAll(key, '');
+
     delete model.value.rules[key];
     delete model.value.drawOptions[key];
     delete symbolInputs[key];
@@ -207,10 +279,10 @@ function removeRule(key: string) {
 }
 
 function onSymbolChange(oldKey: string, newKey: string) {
-    newKey = newKey.trim().toUpperCase();
+    newKey = newKey.trim();
 
-    // Проверяем, что это английская буква
-    if (!newKey || !/^[A-Z]$/.test(newKey)) {
+    // Check if it's an English letter (uppercase or lowercase)
+    if (!newKey || !/^[a-zA-Z]$/.test(newKey)) {
         symbolInputs[oldKey] = oldKey;
         return;
     }
@@ -221,23 +293,62 @@ function onSymbolChange(oldKey: string, newKey: string) {
     }
 
     model.value.rules[newKey] = model.value.rules[oldKey];
-    model.value.drawOptions[newKey] = model.value.drawOptions[oldKey];
+
+    // Replace all occurrences of oldKey with newKey in all rules
+    for (const ruleKey in model.value.rules) {
+        if (ruleKey !== oldKey) { // Don't replace in the rule we just copied
+            model.value.rules[ruleKey] = model.value.rules[ruleKey].replaceAll(oldKey, newKey);
+        }
+    }
+
+    // Also replace in axiom
+    model.value.axiom = model.value.axiom.replaceAll(oldKey, newKey);
+
+    // Copy drawOptions only for uppercase letters
+    if (/^[A-Z]$/.test(newKey)) {
+        model.value.drawOptions[newKey] = model.value.drawOptions[oldKey] || {
+            color: '#000000',
+            lineWidth: 1,
+            step: 1
+        };
+    } else {
+        // For lowercase letters, remove drawOptions if they existed
+        delete model.value.drawOptions[newKey];
+    }
+
     symbolInputs[newKey] = newKey;
     removeRule(oldKey);
     emitUpdate();
 }
 
 function isDrawingSymbol(key: string): boolean {
-    // Проверяем, является ли символ заглавной английской буквой (рисующей)
+    // Check if the symbol is an uppercase English letter (only uppercase letters draw lines)
     return /^[A-Z]$/.test(key);
 }
 
 function onSymbolKeypress(event: KeyboardEvent) {
-    // Разрешаем только английские буквы
-    const char = event.key.toUpperCase();
-    if (!/^[A-Z]$/.test(char)) {
+    // Allow English letters (uppercase and lowercase)
+    const char = event.key;
+    if (!/^[a-zA-Z]$/.test(char)) {
         event.preventDefault();
     }
+}
+
+function toggleCase(key: string) {
+    const currentChar = symbolInputs[key];
+    if (!currentChar || !/^[a-zA-Z]$/.test(currentChar)) return;
+
+    const toggledChar = isUpperCase(key) ? currentChar.toLowerCase() : currentChar.toUpperCase();
+    onSymbolChange(key, toggledChar);
+}
+
+function isUpperCase(key: string): boolean {
+    const char = symbolInputs[key];
+    return char === char.toUpperCase() && char !== char.toLowerCase();
+}
+
+function shareConfig() {
+    emit('share-config');
 }
 </script>
 
