@@ -234,9 +234,9 @@ onMounted(() => { // Hook called on component mount
             const centerY = newCenter.y - rect.top;
 
 
-            // Применяем масштабирование относительно точки касания
-            model.value.camera.x = model.value.camera.x + (1 - scaleAmount)*centerX;
-            model.value.camera.y = model.value.camera.y + (1 - scaleAmount)*centerY;
+            // Применяем масштабирование относительно центра между пальцами
+            model.value.camera.x = centerX + (model.value.camera.x - centerX) * scaleAmount;
+            model.value.camera.y = centerY + (model.value.camera.y - centerY) * scaleAmount;
             model.value.camera.scale *= scaleAmount;
 
             render();
