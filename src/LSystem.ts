@@ -1,4 +1,4 @@
-import type { Rules, Turtle, DrawOptions, Camera, GeneralDrawOptions } from '@/types';
+import type { Rules, Turtle, DrawOptions, CameraState, GeneralDrawOptions } from '@/types';
 /**
  * Применяет правила L-системы к строке для заданного количества итераций.
  */
@@ -25,15 +25,16 @@ function partialApplyRules(rules: Rules, fracStep: number, power: number): Rules
 
     const newRules: Rules = {};
     for (const key in rules) {
-        let newRule = key+compSuffix;
+        let appendix = ''
         for (const ch of rules[key]) {
             if (/^[a-zA-Zа-яА-Я]$/.test(ch)) {
-                newRule += ch + fracSuffix;
+                appendix += ch + fracSuffix;
             } else {
-                newRule += ch;
+                appendix += ch;
             }
         }
-        newRules[key] = newRule;
+
+        newRules[key] = key + compSuffix + appendix;
     }
     return newRules;
 }
@@ -56,7 +57,7 @@ function generateLProgram(axiom: string, rules: Rules, step: number, power: numb
 }
 
  // функция для перевода из относительных координат в пиксели
-function toPixels(turtle: Turtle, camera: Camera, canvas: HTMLCanvasElement, power: number, iteration: number): [number, number] {
+function toPixels(turtle: Turtle, camera: CameraState, canvas: HTMLCanvasElement, power: number, iteration: number): [number, number] {
     const scale = Math.min(canvas.width, canvas.height) / SCREEN_SIZE *camera.scale/power**iteration
     return [
         canvas.width / 2 + camera.x + turtle.x * scale,
@@ -72,7 +73,7 @@ function drawLSystem(state: {
         drawOptions: {[key: string]: DrawOptions},
         power: number,
         iteration: number,
-        camera: Camera
+        camera: CameraState
     }) {
 
     const {ctx, canvas, program, stepAngle, drawOptions, camera, power, iteration} = state

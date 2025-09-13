@@ -15,8 +15,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'; // Импорт хуков Vue
-import type { LSystemModel} from '@/types';
+import { onMounted, ref, watch } from 'vue';
+import type { LSystemModelState} from '@/types';
 import { generateLProgram, drawLSystem } from '@/LSystem'; // Импорт функций генерации и отрисовки L-системы
 import LSystemForm from '@/LSystemForm.vue'; // Импорт компонента формы
 import LSystemCollection from '@/LSystemCollection'; // Импорт коллекции L-систем
@@ -24,7 +24,7 @@ import LSystemCollection from '@/LSystemCollection'; // Импорт колле�
 const figureCollection = LSystemCollection; // Коллекция фигур
 const chosen = ref(0); // Индекс выбранной фигуры
 
-const model = ref<LSystemModel>({ ...figureCollection[chosen.value] });
+const model = ref<LSystemModelState>({ ...figureCollection[chosen.value] });
 
 watch(chosen, (val: number) => {
     model.value = { ...figureCollection[val] };
@@ -67,7 +67,7 @@ function render() { // Функция отрисовки L-системы
     const program = generateLProgram(
         model.value.axiom,
         model.value.rules,
-        Number(model.value.iterations),
+        Number(model.value.iteration),
         Number(model.value.power)
     )
 
@@ -78,7 +78,7 @@ function render() { // Функция отрисовки L-системы
         stepAngle: model.value.stepAngle,  // угол поворота
         drawOptions: model.value.drawOptions,
         power: model.value.power,
-        iteration: model.value.iterations,
+        iteration: model.value.iteration,
         camera: model.value.camera, // Параметры камеры,
     });
 }

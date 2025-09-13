@@ -22,10 +22,10 @@
             <div>
                 <div class="flex justify-between items-center mb-2">
                     <label class="text-sm font-medium text-gray-700">Итерация</label>
-                    <span class="text-sm text-gray-500">{{model.iterations}}</span>
+                    <span class="text-sm text-gray-500">{{model.iteration}}</span>
                 </div>
                 <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-                       min="0" :max="model.iterations_max" step="0.1" v-model="model.iterations" @input="emitUpdate">
+                       min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
             </div>
         </div>
 
@@ -45,10 +45,10 @@
                 <div>
                     <div class="flex justify-between items-center mb-2">
                         <label class="text-sm font-medium text-gray-700">Итерация</label>
-                        <span class="text-sm text-gray-500">{{model.iterations}}</span>
+                        <span class="text-sm text-gray-500">{{model.iteration}}</span>
                     </div>
                     <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-                           min="0" :max="model.iterations_max" step="0.1" v-model="model.iterations" @input="emitUpdate">
+                           min="0" :max="model.iterations_max" step="0.1" v-model="model.iteration" @input="emitUpdate">
                 </div>
 
                 <!-- Угол -->
@@ -126,7 +126,7 @@
                     <div class="flex items-center gap-2">
                         <input v-model="model.power" @input="emitUpdate"
                                class="w-16 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <span class="text-sm text-gray-500">^ {{model.iterations}}</span>
+                        <span class="text-sm text-gray-500">^ {{model.iteration}}</span>
                     </div>
                 </div>
             </div>
@@ -143,11 +143,11 @@
 
 <script setup lang="ts">
 import {watch, toRefs, reactive, nextTick, ref} from 'vue';
-import type { LSystemModel } from '@/types';
+import type { LSystemModelState } from '@/types';
 
 const props = defineProps<{
-    model: LSystemModel,
-    figureCollection: LSystemModel[],
+    model: LSystemModelState,
+    figureCollection: LSystemModelState[],
     chosen: number
 }>();
 const emit = defineEmits(['update:model', 'update:chosen', 'preset-change']);
