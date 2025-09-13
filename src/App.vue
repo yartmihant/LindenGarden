@@ -10,6 +10,7 @@
             v-model:chosen="chosen"
             @update:model="onModelUpdate"
             @share-config="shareCurrentConfig"
+            @rotate-camera="rotateCamera"
             class="absolute top-4 left-4 z-10"
         />
 
@@ -77,6 +78,12 @@ async function shareCurrentConfig() {
         console.error('Error copying URL:', error);
         alert('Failed to copy URL');
     }
+}
+
+// Function to rotate camera by 90 degrees
+function rotateCamera() {
+    model.value.camera.angle += 90;
+    render();
 }
 
 let isDragging = false; // Mouse dragging flag
