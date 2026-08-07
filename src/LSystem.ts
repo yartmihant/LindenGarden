@@ -1,4 +1,4 @@
-import type { Rules, Turtle, DrawOptions, CameraState, GeneralDrawOptions } from '@/types';
+import type { Rules, Turtle, DrawOptions, Camera, GeneralDrawOptions } from '@/types';
 /**
  * Применяет правила L-системы к строке для заданного количества итераций.
  */
@@ -25,16 +25,15 @@ function partialApplyRules(rules: Rules, fracStep: number, power: number): Rules
 
     const newRules: Rules = {};
     for (const key in rules) {
-        let appendix = ''
+        let newRule = key+compSuffix;
         for (const ch of rules[key]) {
             if (/^[a-zA-Zа-яА-Я]$/.test(ch)) {
-                appendix += ch + fracSuffix;
+                newRule += ch + fracSuffix;
             } else {
-                appendix += ch;
+                newRule += ch;
             }
         }
-
-        newRules[key] = key + compSuffix + appendix;
+        newRules[key] = newRule;
     }
     return newRules;
 }
@@ -57,7 +56,7 @@ function generateLProgram(axiom: string, rules: Rules, step: number, power: numb
 }
 
  // функция для перевода из относительных координат в пиксели
-function toPixels(turtle: Turtle, camera: CameraState, canvas: HTMLCanvasElement, power: number, iteration: number): [number, number] {
+function toPixels(turtle: Turtle, camera: Camera, canvas: HTMLCanvasElement, power: number, iteration: number): [number, number] {
     const scale = Math.min(canvas.width, canvas.height) / SCREEN_SIZE *camera.scale/power**iteration
     return [
         canvas.width / 2 + camera.x + turtle.x * scale,
@@ -73,7 +72,7 @@ function drawLSystem(state: {
         drawOptions: {[key: string]: DrawOptions},
         power: number,
         iteration: number,
-        camera: CameraState
+        camera: Camera
     }) {
 
     const {ctx, canvas, program, stepAngle, drawOptions, camera, power, iteration} = state
@@ -126,7 +125,7 @@ function drawLSystem(state: {
                 }
             }
 
-            if (/[A-ZА-Я]/.test(ch)) { // Большая буква — рисуем и перемещаемся
+            if (/[A-ZА-Я]/.test(ch)) { // Большая буква — рисуем
 
                 ctx.strokeStyle = '#000000';
                 ctx.lineWidth = 1;
@@ -146,9 +145,7 @@ function drawLSystem(state: {
 
                 ctx.lineTo(...toPixels(turtle, camera, canvas, power, iteration));
                 ctx.stroke();
-            } else if (/[a-zа-я]/.test(ch)) { // Маленькая буква — ничего не делаем
-                // Строчные буквы полностью игнорируются (нет перемещения, нет рисования)
-            }
+            } // Маленькая буква — ничего не делаем
 
             // Повороты
             if (ch === '+') {

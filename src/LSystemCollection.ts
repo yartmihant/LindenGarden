@@ -1,10 +1,10 @@
 
-import type { LSystemModelState } from '@/types';
+import type { LSystemModel } from '@/types';
 
 
-const LSystemCollection: LSystemModelState[] = [
+const LSystemCollection: LSystemModel[] = [
     {
-        name: 'Pythagoras Tree',
+        name: 'Дерево Пифагора',
         axiom: 'L',
         stepAngle: 45,
         rules: {
@@ -17,11 +17,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: -90, scale:1 },
         power:2,
-        iteration: 3,
+        iterations: 3,
         iterations_max: 10,
     },
     {
-        name: 'Gosper Curve',
+        name: 'Кривая Госпера',
         axiom: 'A',
         stepAngle: 60,
         rules: {
@@ -32,32 +32,32 @@ const LSystemCollection: LSystemModelState[] = [
             'A': { color: '#2f0272', lineWidth: 1, step: 1 },
             'B': { color: '#2f0272', lineWidth: 1, step: 1 },
         },
-        camera: { x: 0, y: 0, angle: 0, scale:2 },
-        power: 2.71,
-        iteration: 3,
+        camera: { x: 0, y: 0, angle: 0, scale:1 },
+        power: 3,
+        iterations: 3,
         iterations_max: 5,
     },
-    // {
-    //     name: 'Dragon Curve',
-    //     axiom: 'FA',
-    //     stepAngle: 90,
-    //     rules: {
-    //         'A': 'A+BF+',
-    //         'B': '-FA-B',
-    //         'F': 'F',
-    //     },
-    //     drawOptions: {
-    //         'A': { color: '#ee2a2a', lineWidth: 2, step: 1 },
-    //         'B': { color: '#cc0000', lineWidth: 2, step: 1 },
-    //         'F': { color: '#ea0a0a', lineWidth: 2, step: 1 },
-    //     },
-    //     camera: { x: 0, y: 0, angle: 0, scale:1 },
-    //     power: 1.5,
-    //     iteration: 3,
-    //     iterations_max: 12,
-    // },
     {
-        name: 'Koch Snowflake',
+        name: 'Кривая дракона',
+        axiom: 'FA',
+        stepAngle: 90,
+        rules: {
+            'A': 'A+BF+',
+            'B': '-FA-B',
+            'F': 'F',
+        },
+        drawOptions: {
+            'A': { color: '#ee2a2a', lineWidth: 2, step: 1 },
+            'B': { color: '#cc0000', lineWidth: 2, step: 1 },
+            'F': { color: '#ea0a0a', lineWidth: 2, step: 1 },
+        },
+        camera: { x: 0, y: 0, angle: 0, scale:1 },
+        power: 1.5,
+        iterations: 3,
+        iterations_max: 12,
+    },
+    {
+        name: 'Снежинка Коха',
         axiom: 'F--F--F',
         stepAngle: 60,
         rules: {
@@ -68,11 +68,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 2,
-        iteration: 1, // Number of iterations
-        iterations_max: 6, // Maximum number of iterations
+        iterations: 1, // Количество итераций
+        iterations_max: 6, // Максимальное количество итераций
     },
     {
-        name: 'Levy Curve',
+        name: 'Кривая Леви',
         axiom: 'F',
         stepAngle: 45,
         rules: {
@@ -83,11 +83,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 1.5,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 10,
     },
     {
-        name: 'Sierpinski Triangle',
+        name: 'Треугольник Серпинского',
         axiom: 'F-G-G',
         stepAngle: 120,
         rules: {
@@ -100,11 +100,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 2,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 5,
     },
     {
-        name: 'Fractal Grass',
+        name: 'Фрактальная трава',
         axiom: 'X',
         stepAngle: 25,
         rules: {
@@ -117,11 +117,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: -90, scale:1 },
         power: 2,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 5,
     },
     {
-        name: 'Ice Fractal',
+        name: 'Ледяной фрактал',
         axiom: 'F+F+F+F',
         stepAngle: 90,
         rules: {
@@ -132,11 +132,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 3,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 5,
     },
     {
-        name: 'Penrose Tiling',
+        name: 'Мозайка Пенроуза',
         axiom: '[B]++[B]++[B]++[B]++[B]',
         stepAngle: 36,
         rules: {
@@ -153,11 +153,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 1.5,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 6,
     },
     {
-        name: 'Cauchy Curve',
+        name: 'Кривая Коши',
         axiom: 'F',
         stepAngle: 80,
         rules: {
@@ -168,11 +168,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 2,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 5,
     },
     {
-        name: 'Hilbert Curve',
+        name: 'Кривая Гильберта',
         axiom: 'lFl+F+lFl',
         stepAngle: 90,
         rules: {
@@ -185,11 +185,11 @@ const LSystemCollection: LSystemModelState[] = [
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
         power: 2,
-        iteration: 1,
+        iterations: 1,
         iterations_max: 5,
     },
     {
-        name: 'Peano Curve',
+        name: 'Кривая Пеано',
         axiom: '++Fa',
         stepAngle: 22.5,
         rules: {
@@ -202,12 +202,12 @@ const LSystemCollection: LSystemModelState[] = [
             'F': { color: '#cc0000', lineWidth: 2, step: 1 },
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
-        power: 3,
-        iteration: 1,
+        power: 2,
+        iterations: 1,
         iterations_max: 4,
     },
     {
-        name: 'Cross-Square',
+        name: 'Крест-квадрат',
         axiom: 'A+A+A+A+',
         stepAngle: 90,
         rules: {
@@ -217,8 +217,8 @@ const LSystemCollection: LSystemModelState[] = [
             'A': { color: '#003acc', lineWidth: 2, step: 1 },
         },
         camera: { x: 0, y: 0, angle: 0, scale:1 },
-        power: 3,
-        iteration: 1,
+        power: 2,
+        iterations: 1,
         iterations_max: 5,
     },
 ];

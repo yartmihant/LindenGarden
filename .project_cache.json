@@ -1,0 +1,353 @@
+{
+  "project_info": {
+    "local_path": "/home/antonov/Base/Art/LindenGarden",
+    "cloud_path": "app:/Art/LindenGarden",
+    "last_updated": "2025-08-13T17:58:50.018512",
+    "cache_version": "1.0"
+  },
+  "files": {
+    "vite.config.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/vite.config.js",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "7e67a8c4a6a14989e6e9c84b775b196a",
+      "type": "file",
+      "size": 362
+    },
+    "VERSION": {
+      "path": "/home/antonov/Base/Art/LindenGarden/VERSION",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "a800d5faa311e823794546e400d7edb3",
+      "type": "file",
+      "size": 5
+    },
+    ".project_cache.json": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.project_cache.json",
+      "modified": "2025-08-13T16:47:05.759349",
+      "md5": "2763daacae5579198f69877967d6a254",
+      "type": "file",
+      "size": 11141
+    },
+    "AI_GUIDELINES.md": {
+      "path": "/home/antonov/Base/Art/LindenGarden/AI_GUIDELINES.md",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "01b83557fac7bbcc5cf630236f721516",
+      "type": "file",
+      "size": 2897
+    },
+    ".idea/modules.xml": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/modules.xml",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "518110096ea1a8d8ba02c9b2b8e582bd",
+      "type": "file",
+      "size": 276
+    },
+    ".idea/.gitignore": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/.gitignore",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "187d51c809bf9eabb0f6085193f5517e",
+      "type": "file",
+      "size": 98
+    },
+    ".idea/LindenGarden.iml": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/LindenGarden.iml",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "d727c2a632366bca02af30b0f290fd69",
+      "type": "file",
+      "size": 458
+    },
+    ".idea/inspectionProfiles/Project_Default.xml": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/inspectionProfiles/Project_Default.xml",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "af12d63baf27eb78a7991c625ad1a95a",
+      "type": "file",
+      "size": 676
+    },
+    ".idea/vcs.xml": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/vcs.xml",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "166acef3d301bd241d0d6da15bc5ad3c",
+      "type": "file",
+      "size": 180
+    },
+    ".idea/workspace.xml": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/workspace.xml",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "8b4e479e6c2af41485e18addaa5f1a3c",
+      "type": "file",
+      "size": 3992
+    },
+    "tailwind.config.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/tailwind.config.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "d52c12bdc09a2d76676f50148c2db1dc",
+      "type": "file",
+      "size": 210
+    },
+    "index.html": {
+      "path": "/home/antonov/Base/Art/LindenGarden/index.html",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "996805d1c115a190b062d5abc26950be",
+      "type": "file",
+      "size": 304
+    },
+    ".gitignore": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.gitignore",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "d9566700e8535935d03c1583474d790c",
+      "type": "file",
+      "size": 253
+    },
+    "jest.config.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/jest.config.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "6ba04c2691dfb507a11140310745d85d",
+      "type": "file",
+      "size": 199
+    },
+    ".editorconfig": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.editorconfig",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "b68aa1d02646c0ca0f18ab5445d94991",
+      "type": "file",
+      "size": 870
+    },
+    ".syncignore": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.syncignore",
+      "modified": "2025-08-13T16:47:05.744349",
+      "md5": "55a27c08f6dcee64687b243d4ca9ac69",
+      "type": "file",
+      "size": 5
+    },
+    "src/Turtule.vue": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/Turtule.vue",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "ff54520b0efef19dc68ad264bf926c0f",
+      "type": "file",
+      "size": 412
+    },
+    "src/figure.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/figure.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "5aa4e7671dabc49ecd68598ed71a7c49",
+      "type": "file",
+      "size": 5111
+    },
+    "src/LSystemForm.vue": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/LSystemForm.vue",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "4c88b129b7bc54bfbda4708b3861fc1a",
+      "type": "file",
+      "size": 13018
+    },
+    "src/LSystem.test.ts": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/LSystem.test.ts",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "6228d45d040fd9656ce8d646246fd271",
+      "type": "file",
+      "size": 2184
+    },
+    "src/LSystem.ts": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/LSystem.ts",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "54478de672520384b131f1681325daa9",
+      "type": "file",
+      "size": 6039
+    },
+    "src/App.vue": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/App.vue",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "c8bad05d8c20016b0dc448055d9f02dc",
+      "type": "file",
+      "size": 10355
+    },
+    "src/test.ts": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/test.ts",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "type": "file",
+      "size": 0
+    },
+    "src/style.css": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/style.css",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "0554ddc5254a14672cc13eaf224fefab",
+      "type": "file",
+      "size": 61
+    },
+    "src/main.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/main.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "f5b4da06c8bb41e5e148c1f1869322d0",
+      "type": "file",
+      "size": 111
+    },
+    "src/linden_plant.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/linden_plant.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "218430807b493352b182a4d233c68540",
+      "type": "file",
+      "size": 1302
+    },
+    "src/LSystemCollection.ts": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/LSystemCollection.ts",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "ad35a67f7ff0fbf57cb57f512fe0b3f0",
+      "type": "file",
+      "size": 6174
+    },
+    "src/types.ts": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/types.ts",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "e8a0bc47afeffb326cb920fa684820b3",
+      "type": "file",
+      "size": 2211
+    },
+    "src/Machine.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/Machine.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "851acf4ce62e170966f46495ad25b5e5",
+      "type": "file",
+      "size": 1862
+    },
+    "src/LSystemModel.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/LSystemModel.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "cbfad5a700ec0b698829f2c7e0705b78",
+      "type": "file",
+      "size": 3308
+    },
+    "tsconfig.json": {
+      "path": "/home/antonov/Base/Art/LindenGarden/tsconfig.json",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "a1db7fe5292a4181a8aa63801ea4a5b0",
+      "type": "file",
+      "size": 601
+    },
+    "lindengarden/index.html": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/index.html",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "7803d0fc16e77ffa81baed83ffa4e561",
+      "type": "file",
+      "size": 422
+    },
+    "lindengarden/assets/index.2e74cbf4.css": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/assets/index.2e74cbf4.css",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "80b1a30b058cd077e8edf1a24202476f",
+      "type": "file",
+      "size": 553
+    },
+    "lindengarden/assets/index.7ba9fa35.css": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/assets/index.7ba9fa35.css",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "9885ff80b58cc9fec163b373e6602341",
+      "type": "file",
+      "size": 469
+    },
+    "lindengarden/assets/index.78f30f7a.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/assets/index.78f30f7a.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "21552151ae7f31a322e7f30c16c443e0",
+      "type": "file",
+      "size": 69818
+    },
+    "lindengarden/assets/index.c8984d7c.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/assets/index.c8984d7c.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "5da74034b10dcc61f3ed8395c43eaa4f",
+      "type": "file",
+      "size": 237863
+    },
+    "package.json": {
+      "path": "/home/antonov/Base/Art/LindenGarden/package.json",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "766f8bd2cc1be8378a691ab6a33e8ecc",
+      "type": "file",
+      "size": 645
+    },
+    "postcss.config.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/postcss.config.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "360ddbfd64664a70d07963c00dbc70a7",
+      "type": "file",
+      "size": 92
+    },
+    "tests/first.test.js": {
+      "path": "/home/antonov/Base/Art/LindenGarden/tests/first.test.js",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "9a9dc39268e4fb00ba7d831971c76f0e",
+      "type": "file",
+      "size": 314
+    },
+    "README.md": {
+      "path": "/home/antonov/Base/Art/LindenGarden/README.md",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "74e9aaa27ae599d89b635445e3d17ea7",
+      "type": "file",
+      "size": 9365
+    },
+    "package-lock.json": {
+      "path": "/home/antonov/Base/Art/LindenGarden/package-lock.json",
+      "modified": "2025-08-13T16:36:36",
+      "md5": "d869ca8736af8d9e1e42fd59f4966021",
+      "type": "file",
+      "size": 290008
+    }
+  },
+  "dirs": {
+    ".idea": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    ".idea/inspectionProfiles": {
+      "path": "/home/antonov/Base/Art/LindenGarden/.idea/inspectionProfiles",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    "src": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    "src/L": {
+      "path": "/home/antonov/Base/Art/LindenGarden/src/L",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    "lindengarden": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    "lindengarden/assets": {
+      "path": "/home/antonov/Base/Art/LindenGarden/lindengarden/assets",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    },
+    "tests": {
+      "path": "/home/antonov/Base/Art/LindenGarden/tests",
+      "modified": "2025-08-13T16:36:38",
+      "md5": "",
+      "type": "dir",
+      "size": 0
+    }
+  },
+  "statistics": {
+    "total_files": 41,
+    "total_directories": 7,
+    "total_size": 684224
+  }
+}
